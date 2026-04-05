@@ -1,0 +1,176 @@
+.section {
+  padding: 100px 5%;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+/* About intro block */
+.aboutBlock {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 60px;
+  padding-bottom: 80px;
+  border-bottom: 1px solid var(--border-color);
+  margin-bottom: 80px;
+}
+
+.sectionLabel {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--primary-color);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 20px;
+  border: 1px solid var(--border-color);
+  border-radius: 100px;
+  background-color: var(--bg-color);
+}
+
+.aboutText {
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  line-height: 1.7;
+  color: var(--text-color);
+  opacity: 0.75;
+  max-width: 560px;
+  margin-bottom: 32px;
+}
+
+.linkButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--text-color);
+  text-decoration: none;
+  padding: 12px 20px 12px 28px;
+  border: 1px solid var(--border-color);
+  border-radius: 100px;
+  transition: all 0.3s ease;
+}
+
+.linkButton:hover {
+  background-color: var(--primary-color);
+  color: white;
+  border-color: var(--primary-color);
+}
+
+.linkButton .arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--primary-color);
+  color: white;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  transition: background-color 0.3s ease;
+}
+
+.linkButton:hover .arrow {
+  background-color: white;
+  color: var(--primary-color);
+}
+
+/* Services list */
+.servicesList {
+  display: flex;
+  flex-direction: column;
+}
+
+.servicesHeader {
+  display: none;
+}
+
+.serviceItem {
+  display: grid;
+  grid-template-columns: 60px 1fr 2fr auto;
+  align-items: center;
+  gap: 32px;
+  padding: 32px 0;
+  border-bottom: 1px solid var(--border-color);
+  cursor: pointer;
+  transition: all 0.4s ease;
+}
+
+.serviceItem:first-of-type {
+  border-top: 1px solid var(--border-color);
+}
+
+.serviceNumber {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-color);
+  opacity: 0.4;
+}
+
+.serviceTitle {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--text-color);
+  transition: color 0.3s ease;
+}
+
+.serviceItem.active .serviceTitle,
+.serviceItem:hover .serviceTitle {
+  color: var(--primary-color);
+}
+
+.serviceTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: all 0.4s ease;
+}
+
+.serviceItem.active .serviceTags,
+.serviceItem:hover .serviceTags {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.tag {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  padding: 6px 16px;
+  border-radius: 100px;
+  background-color: var(--secondary-bg);
+  color: var(--text-color);
+  opacity: 0.7;
+  white-space: nowrap;
+}
+
+.serviceArrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--border-color);
+  color: var(--text-color);
+  font-size: 1rem;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.serviceItem:hover .serviceArrow {
+  background-color: var(--primary-color);
+  color: white;
+  border-color: var(--primary-color);
+}
+
+@media (max-width: 900px) {
+  .aboutBlock { grid-template-columns: 1fr; gap: 24px; }
+  .serviceItem { grid-template-columns: 40px 1fr auto; }
+  .serviceTags { display: none; }
+}

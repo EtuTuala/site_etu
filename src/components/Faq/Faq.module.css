@@ -1,0 +1,134 @@
+.section {
+  padding: 100px 5%;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.sectionLabel {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--primary-color);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 20px;
+  border: 1px solid var(--border-color);
+  border-radius: 100px;
+  margin-bottom: 24px;
+}
+
+.sectionTitle {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 700;
+  color: var(--text-color);
+  letter-spacing: -0.03em;
+}
+
+.highlight {
+  color: var(--primary-color);
+}
+
+.faqList {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.faqItem {
+  border-bottom: 1px solid var(--border-color);
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.faqItem:first-child {
+  border-top: 1px solid var(--border-color);
+}
+
+.faqItem:hover {
+  background-color: rgba(0, 64, 193, 0.02);
+}
+
+.faqHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28px 8px;
+}
+
+.faqLeft {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.faqNumber {
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-color);
+  opacity: 0.3;
+  flex-shrink: 0;
+}
+
+.faqQuestion {
+  font-family: var(--font-heading);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-color);
+  transition: color 0.3s ease;
+}
+
+.faqItem.open .faqQuestion {
+  color: var(--primary-color);
+}
+
+.faqToggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border-color);
+  font-size: 1.2rem;
+  font-weight: 300;
+  color: var(--text-color);
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+.faqItem.open .faqToggle {
+  background-color: var(--primary-color);
+  color: white;
+  border-color: var(--primary-color);
+}
+
+.faqAnswer {
+  padding: 0 8px 28px 80px;
+  animation: fadeIn 0.3s ease;
+}
+
+.faqAnswer p {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text-color);
+  opacity: 0.65;
+  max-width: 600px;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 768px) {
+  .faqLeft { gap: 16px; }
+  .faqAnswer { padding-left: 48px; }
+}
